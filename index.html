@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifa 0–50</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f0f2f5; color: #333; }
+    .container { width: 90%; max-width: 800px; margin: 50px auto; text-align: center; }
+    .numbers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .number { padding: 15px; background-color: #fff; border-radius: 8px; cursor: pointer; border: 1px solid #ccc; }
+    .number.selected { background-color: #4e73df; color: white; }
+    button { margin-top: 20px; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; background-color: #4e73df; color: white; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Rifa - Escolha um número</h1>
+    <div class="numbers" id="numbers"></div>
+    <button onclick="confirmPayment()">Pagar com PagSeguro</button>
+  </div>
+
+  <script>
+    const numbersDiv = document.getElementById('numbers');
+    let selectedNumber = null;
+
+    for (let i = 0; i <= 50; i++) {
+      const num = document.createElement('div');
+      num.classList.add('number');
+      num.innerText = i;
+      num.onclick = () => {
+        document.querySelectorAll('.number').forEach(n => n.classList.remove('selected'));
+        num.classList.add('selected');
+        selectedNumber = i;
+      };
+      numbersDiv.appendChild(num);
+    }
+
+    function confirmPayment() {
+      if (selectedNumber === null) {
+        alert('Selecione um número antes de pagar.');
+        return;
+      }
+      alert('Pagamento PagSeguro iniciado para o número: ' + selectedNumber + '\n(Backend necessário para gerar link de pagamento)');
+    }
+  </script>
+</body>
+</html>
